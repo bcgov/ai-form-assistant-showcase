@@ -13,6 +13,7 @@ const route = useRoute();
 const formAssistPages = [
   { label: 'Overview', name: RouteNames.AI_FORM_ASSIST },
   { label: 'Onboarding', name: RouteNames.AI_FORM_ASSIST_ONBOARDING },
+  { label: 'Technical information', name: RouteNames.AI_FORM_ASSIST_TECHNICAL },
   { label: 'Demo', name: RouteNames.AI_FORM_ASSIST_DEMO, requiresAuth: true },
   { label: 'CHEFS PoC', name: RouteNames.AI_FORM_ASSIST_CHEFS_DEMO }
 ];

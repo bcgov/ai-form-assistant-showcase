@@ -4,6 +4,15 @@ A demo website, showcasing features of the NR AI Forms Service
 
 To learn more about the **Common Services** available visit the [Common Services Showcase](https://bcgov.github.io/common-service-showcase/) page.
 
+## Folder Structure
+
+- `app/` - backend application.
+- `charts/` - deployment charts.
+- `docs/` - project documentation.
+- `frontend/` - Vue application, shared components, and tests.
+  - `src/views/ai-form-assist/` - AI Form Assist overview, onboarding, technical information, and demo pages.
+- `.github/` and `.vscode/` - repository automation and editor configuration.
+
 ## Quick Start Dev Guide
 
 You can quickly run this application in development mode after cloning by opening two terminal windows and running the following commands (assuming you have already set up local configuration as well). Refer to the [Application Readme](app/README.md) and [Frontend Readme](app/frontend/README.md) for more details.

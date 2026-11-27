@@ -44,4 +44,16 @@ describe('FeatureCard.vue', () => {
     expect(wrapper.find('.pi-lock').exists()).toBe(true);
     expect(wrapper.text()).toContain('(login required)');
   });
+
+  it('renders an icon-free navigation card with an arrow', () => {
+    const wrapper = mount(FeatureCard, {
+      props: { title: 'Technical information', to: { name: 'ai-form-assist-technical' }, arrow: true },
+      slots: { default: 'Architecture and integration details' },
+      global
+    });
+    expect(wrapper.findComponent(RouterLinkStub).props('to')).toEqual({ name: 'ai-form-assist-technical' });
+    expect(wrapper.find('.pi-arrow-right').exists()).toBe(true);
+    expect(wrapper.find('.feature-card-icon').exists()).toBe(false);
+    expect(wrapper.text()).toContain('Architecture and integration details');
+  });
 });

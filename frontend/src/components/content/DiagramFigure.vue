@@ -3,6 +3,7 @@ defineProps<{
   alt: string;
   src: string;
   caption?: string;
+  fullSize?: boolean;
   // Link to where the diagram is documented
   href?: string;
 }>();
@@ -22,7 +23,8 @@ defineProps<{
         <img
           :src="src"
           :alt="alt"
-          class="mx-auto block max-h-100 w-full object-contain"
+          class="mx-auto block w-full object-contain"
+          :class="{ 'max-h-100': !fullSize }"
         />
       </a>
     </div>

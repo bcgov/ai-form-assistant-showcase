@@ -154,6 +154,43 @@
     transform: translateX(-50%);
   }
 
+  .content-section {
+    padding: 2rem 0 0;
+
+    &::before {
+      display: block;
+      width: 2.25rem;
+      height: 3px;
+      background: var(--bc-gold);
+      content: '';
+    }
+
+    > h2 {
+      margin-top: 1.5rem;
+    }
+  }
+
+  .content-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    th,
+    td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--bc-border);
+      vertical-align: top;
+    }
+
+    thead th {
+      color: var(--bc-blue);
+    }
+
+    tbody tr:last-child > * {
+      border-bottom: 0;
+    }
+  }
+
   .wrap-block {
     display: inline-block;
     overflow-wrap: break-word;

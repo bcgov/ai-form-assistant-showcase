@@ -6,7 +6,7 @@ import type { RouteLocationRaw } from 'vue-router';
 
 const props = defineProps<{
   // PrimeIcons name without the 'pi-' prefix, e.g. 'bolt'
-  icon: string;
+  icon?: string;
   title: string;
   // Places the description beside the icon, under the title, instead of below both
   compact?: boolean;
@@ -14,6 +14,7 @@ const props = defineProps<{
   href?: string;
   // Shows a lock to indicate the destination requires login
   locked?: boolean;
+  arrow?: boolean;
   // Internal route
   to?: RouteLocationRaw;
 }>();
@@ -31,19 +32,23 @@ const linkAttrs = computed(() => {
   <component
     :is="tag"
     v-bind="linkAttrs"
-    class="grid grid-cols-[auto_1fr] content-start items-center gap-x-3 rounded border border-[var(--bc-border)] bg-white p-4"
-    :class="{ 'feature-card-link': to || href }"
+    class="feature-card grid grid-cols-[auto_1fr] content-start items-center gap-x-3 rounded border border-[var(--bc-border)] bg-white p-4"
+    :class="{ 'feature-card-link': to || href, 'feature-card-compact': compact }"
   >
     <!-- When compact, the icon spans the title and description rows so it centres on both -->
     <div
-      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bc-blue)] text-white"
+      v-if="icon"
+      class="feature-card-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bc-blue)] text-white"
       :class="{ 'row-span-2': compact }"
     >
-      <i :class="['pi', `pi-${icon}`]" />
+      <i
+        :class="['pi', `pi-${icon}`]"
+        aria-hidden="true"
+      />
     </div>
     <h3
       class="feature-card-title m-0"
-      :class="{ compact }"
+      :class="{ compact, 'col-span-2': !icon }"
     >
       {{ title }}
       <template v-if="locked">
@@ -56,6 +61,11 @@ const linkAttrs = computed(() => {
       <i
         v-if="href"
         class="pi pi-external-link ml-1 text-xs"
+        aria-hidden="true"
+      />
+      <i
+        v-if="arrow"
+        class="pi pi-arrow-right float-right ml-2"
         aria-hidden="true"
       />
     </h3>
@@ -83,8 +93,15 @@ const linkAttrs = computed(() => {
 
 // Global styles underline every link, which would underline the whole card
 .feature-card-link {
+  border-color: var(--bc-link);
   text-decoration: none;
   transition: box-shadow 200ms;
+
+  .feature-card-icon {
+    background: transparent;
+    color: var(--bc-blue);
+    font-size: 1.5rem;
+  }
 
   .feature-card-title {
     color: var(--bc-link);
@@ -103,5 +120,10 @@ const linkAttrs = computed(() => {
   @media (prefers-reduced-motion) {
     transition: none;
   }
+}
+
+.feature-card-compact {
+  padding: 0;
+  border: 0;
 }
 </style>

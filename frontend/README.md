@@ -2,6 +2,13 @@
 
 This template should help get you started developing with Vue 3 in Vite.
 
+## Public service pages
+
+The public pages describe the AI Common Service, AI Form Assist, the AI Services Hub, and contact options.
+The AI Form Assist navigation includes overview, onboarding, and technical information pages. The technical page
+contains the architecture diagram, request flow, and integration guidance. The AI Form Assist demo requires login;
+the CHEFS demo and information pages are public.
+
 ## Recommended IDE Setup
 
 [VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).

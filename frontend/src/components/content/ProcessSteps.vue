@@ -18,7 +18,7 @@ defineProps<{
         {{ index + 1 }}
       </span>
       <div>
-        <strong class="text-[var(--bc-text)]">{{ step.title }}</strong>
+        <strong class="text-lg text-[var(--bc-text)]">{{ step.title }}</strong>
         <p class="mt-1 mb-0 text-[var(--bc-text)]">{{ step.description }}</p>
       </div>
     </li>

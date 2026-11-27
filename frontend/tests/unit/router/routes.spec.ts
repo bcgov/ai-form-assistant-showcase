@@ -18,6 +18,7 @@ describe('routes', () => {
     ['/ai-form-assist/demo', RouteNames.AI_FORM_ASSIST_DEMO],
     ['/ai-form-assist/chefs-demo', RouteNames.AI_FORM_ASSIST_CHEFS_DEMO],
     ['/ai-form-assist/onboarding', RouteNames.AI_FORM_ASSIST_ONBOARDING],
+    ['/ai-form-assist/technical-information', RouteNames.AI_FORM_ASSIST_TECHNICAL],
     ['/ai-services-hub', RouteNames.AI_SERVICES_HUB],
     ['/contact', RouteNames.CONTACT]
   ])('resolves %s', (path, name) => {
@@ -28,12 +29,13 @@ describe('routes', () => {
     const router = makeRouter();
     expect(router.resolve('/ai-form-assist/demo').meta.requiresAuth).toBe(true);
     expect(router.resolve('/ai-form-assist/chefs-demo').meta.requiresAuth).toBeUndefined();
+    expect(router.resolve('/ai-form-assist/technical-information').meta.requiresAuth).toBeUndefined();
   });
 
   it.each([
     ['/demo', RouteNames.AI_FORM_ASSIST_DEMO],
-    ['/ai-form-assist/architecture', RouteNames.AI_FORM_ASSIST],
-    ['/architecture', RouteNames.AI_FORM_ASSIST]
+    ['/ai-form-assist/architecture', RouteNames.AI_FORM_ASSIST_TECHNICAL],
+    ['/architecture', RouteNames.AI_FORM_ASSIST_TECHNICAL]
   ])('redirects legacy path %s', async (path, name) => {
     const router = makeRouter();
     await router.push(path);

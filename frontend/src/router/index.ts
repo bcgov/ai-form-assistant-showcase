@@ -64,6 +64,12 @@ export const routes: Array<RouteRecordRaw> = [
     meta: { title: 'AI Form Assist Onboarding' }
   },
   {
+    path: '/ai-form-assist/technical-information',
+    name: RouteNames.AI_FORM_ASSIST_TECHNICAL,
+    component: () => import('@/views/ai-form-assist/AiFormAssistTechnicalView.vue'),
+    meta: { title: 'AI Form Assist Technical Information' }
+  },
+  {
     path: '/ai-services-hub',
     name: RouteNames.AI_SERVICES_HUB,
     component: () => import('@/views/AiServicesHubView.vue'),
@@ -82,11 +88,11 @@ export const routes: Array<RouteRecordRaw> = [
   },
   {
     path: '/ai-form-assist/architecture',
-    redirect: { name: RouteNames.AI_FORM_ASSIST }
+    redirect: { name: RouteNames.AI_FORM_ASSIST_TECHNICAL, hash: '#architecture' }
   },
   {
     path: '/architecture',
-    redirect: { name: RouteNames.AI_FORM_ASSIST }
+    redirect: { name: RouteNames.AI_FORM_ASSIST_TECHNICAL, hash: '#architecture' }
   },
   {
     path: '/developer',
@@ -154,6 +160,10 @@ export default function getRouter() {
 
   router.beforeEach(async (to) => {
     appStore.beginDeterminateLoading();
+
+    if (to.name === RouteNames.AI_FORM_ASSIST && to.hash === '#architecture') {
+      router.replace({ name: RouteNames.AI_FORM_ASSIST_TECHNICAL, hash: '#architecture' });
+    }
 
     // Backend Redirection Handler
     if (to.query?.r) {

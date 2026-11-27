@@ -26,8 +26,8 @@ const teamsChannels: Array<{ name: string; href: string }> = [
       opportunity in your program area.
     </PageHero>
 
-    <section class="border-t border-[var(--bc-border)] py-4">
-      <h3>Microsoft Teams Channels</h3>
+    <section class="content-section">
+      <h2>Microsoft Teams Channels</h2>
       <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <FeatureCard
           v-for="channel in teamsChannels"
@@ -39,12 +39,12 @@ const teamsChannels: Array<{ name: string; href: string }> = [
       </div>
     </section>
 
-    <section class="border-t border-[var(--bc-border)] py-4">
-      <h3>Email</h3>
+    <section class="variant-content-section">
+      <h2>Email</h2>
       <!-- TODO(content): confirm the mailbox; package.json lists NR.CommonServiceShowcase@gov.bc.ca instead -->
       <p class="mt-2 text-[var(--bc-text)]">
         If you prefer a more private way to reach us, email us at
-        <a href="mailto:NRM.CommonServiceShowcase@gov.bc.ca">NRM.CommonServiceShowcase@gov.bc.ca</a>
+        <a href="mailto:EO.CommonAISupport@gov.bc.ca">EO.CommonAISupport@gov.bc.ca</a>
       </p>
     </section>
   </div>

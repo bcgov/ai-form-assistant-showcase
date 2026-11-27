@@ -61,7 +61,7 @@ const onboardingSteps = [
       </template>
     </PageHero>
 
-    <section class="border-t border-[var(--bc-border)] py-4">
+    <section class="content-section">
       <h2>Shared Platform, Dedicated Data</h2>
       <p class="mt-2 text-[var(--bc-text)]">
         Dev, test, and production each run in their own Azure subscription. Within each one, all tenants share the AI
@@ -80,7 +80,7 @@ const onboardingSteps = [
       />
     </section>
 
-    <section class="border-t border-[var(--bc-border)] py-4">
+    <section class="content-section">
       <h2>Getting Onboarded</h2>
       <ProcessSteps :steps="onboardingSteps" />
       <p class="mt-6 text-[var(--bc-text)]">

@@ -11,6 +11,7 @@ export const RouteNames = Object.freeze({
   AI_FORM_ASSIST_CHEFS_DEMO: 'ai-form-assist-chefs-demo',
   AI_FORM_ASSIST_DEMO: 'ai-form-assist-demo',
   AI_FORM_ASSIST_ONBOARDING: 'ai-form-assist-onboarding',
+  AI_FORM_ASSIST_TECHNICAL: 'ai-form-assist-technical',
   AI_SERVICES_HUB: 'ai-services-hub',
   CALLBACK: 'callback',
   CONTACT: 'contact',
