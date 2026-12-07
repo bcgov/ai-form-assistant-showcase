@@ -23,10 +23,13 @@ jobs:
     name: Build & Push
     if: "! github.event.pull_request.head.repo.fork"
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Build & Push
         uses: ./.github/actions/build-push-container
         with:
@@ -41,11 +44,15 @@ jobs:
       name: pr
       url: https://${{ env.ACRONYM }}-dev-pr-${{ github.event.number }}.apps.silver.devops.gov.bc.ca
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
     needs: build
     timeout-minutes: 12
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Deploy to Dev
         uses: ./.github/actions/deploy-to-environment
         with:
@@ -59,7 +66,7 @@ jobs:
           openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
           aifas_client_src: ${{ vars.AIFAS_CLIENT_SRC }}
       - name: Release Comment on PR
-        uses: marocchino/sticky-pull-request-comment@v2.9.0
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
         if: success()
         with:
           header: release
