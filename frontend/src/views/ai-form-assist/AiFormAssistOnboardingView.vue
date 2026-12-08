@@ -68,10 +68,7 @@ const roles = [
   ['Reviews AI responses', 'Configures AI Form Assist'],
   ['Participates in testing', 'Supports testing and refinement'],
   ['Supports program-specific integration needs', 'Provides integration and technical support'],
-  [
-    'Has a Privacy Impact Assessment if your users will be sharing or reading personal information in the chat interface',
-    'Keeps its own active PIA and STRA covering non-PII use.'
-  ]
+  ['Plan for PIA and STRA requirements', 'Provide our AI Form Assist PIA and STRA for reference']
 ];
 </script>
 
